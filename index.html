@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Maria & Lárison</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    background:#f5f1eb;
+    color:#3e342c;
+}
+
+h1,h2 {
+    font-family:'Cormorant Garamond', serif;
+}
+
+/* HERO COM FOTO REAL */
+.hero {
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.5)),
+    url('foto1.jpg') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1 {
+    font-size:70px;
+}
+
+.hero p {
+    letter-spacing:3px;
+}
+
+.countdown {
+    margin-top:15px;
+}
+
+/* SEÇÕES */
+section {
+    padding:80px 20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+/* GALERIA REAL */
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.gallery img {
+    width:100%;
+    border-radius:12px;
+    transition:0.4s;
+}
+
+.gallery img:hover {
+    transform:scale(1.05);
+}
+
+/* CARDS */
+.card {
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* RSVP */
+form input, form textarea {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+
+button {
+    background:#c7a17a;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    width:100%;
+}
+
+footer {
+    text-align:center;
+    padding:40px;
+    background:#e9dfd3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CAPA COM FOTO -->
+<div class="hero">
+    <div>
+        <h1>Maria & Lárison</h1>
+        <p>10 • 10 • 2026</p>
+        <div class="countdown" id="countdown"></div>
+    </div>
+</div>
+
+<!-- HISTÓRIA -->
+<section>
+<h2>Nossa História</h2>
+<p>
+Cada olhar, cada momento e cada detalhe nos trouxe até aqui.
+Agora queremos celebrar esse amor com você.
+</p>
+</section>
+
+<!-- GALERIA COM SUAS FOTOS -->
+<section>
+<h2>Momentos</h2>
+<div class="gallery">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+</div>
+</section>
+
+<!-- EVENTO -->
+<section>
+<h2>O Grande Dia</h2>
+<div class="card">
+<p><strong>Data:</strong> 10 de Outubro de 2026</p>
+<p><strong>Horário:</strong> 16h</p>
+<p><strong>Local:</strong> Casa no Lago</p>
+</div>
+</section>
+
+<!-- PRESENTES -->
+<section>
+<h2>Lista de Presentes</h2>
+<div class="card">
+<p>Em breve nossa lista será disponibilizada 🤍</p>
+</div>
+</section>
+
+<!-- RSVP -->
+<section>
+<h2>Confirme sua presença</h2>
+<form>
+<input type="text" placeholder="Seu nome">
+<textarea placeholder="Mensagem"></textarea>
+<button>Confirmar</button>
+</form>
+</section>
+
+<footer>
+<p>Maria & Lárison 🤍</p>
+</footer>
+
+<script>
+const countdown = document.getElementById("countdown");
+const date = new Date("Oct 10, 2026 16:00:00").getTime();
+
+setInterval(()=>{
+let now = new Date().getTime();
+let diff = date - now;
+let days = Math.floor(diff/(1000*60*60*24));
+countdown.innerHTML = days + " dias para o grande dia";
+},1000);
+</script>
+
+</body>
+</html>
